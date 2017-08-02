@@ -1,5 +1,3 @@
-# Current Location Accuracy
-
 There are techniques we can use, by combining AR with Location Services, to determine a user’s location far more accurately than by just using Location Services alone.
 
 ## How it works
