@@ -20,3 +20,17 @@ ARKit gets confused on your position and device rotation after a distance. This 
 This often results in the user’s position moving in the wrong direction. There may be techniques we can use to fix or alleviate this. For example:
 - Comparing the user’s current determined location to a newly-received GPS location. If they’re outside of its range, then we can re-orient their euler angles by the degree of inaccuracy from the previous location reading, to be correct. This potential solution may also work to improve True North detection as a user moves through the scene.
 - When the ARCamera’s TrackingState becomes limited, the location may change inaccurately. Upon this happening, we should discard all location estimates, and confirm the location of LocationNodes within 100m. This should alleviate the situation and allow us to start from scratch once accuracy returns. I haven’t tested this - the thinking here may need some work.
+
+## Improvements
+There are various algorithm improvements we can make to determine a more accurate location, which aren’t currently implemented.
+
+### Recent Location Data Comparison
+We receive a location data point accurate to 6m. We move forward 10m, and receive another data point accurate to 6m. But those data points aren’t 10m apart. If we translate that first data point by 10m, we may only have an overlap between the 2 locations of, say, 2m. So we can now narrow the band of accuracy of our location to 2m.
+
+We can extrapolate this technique further across more recent data points to get a more precise location.
+
+The example is imagined on a 1D plane, and given the problems with True North (as mentioned in the readme), it might be smart to implement it that way for now.
+
+I’d be interested to see this implemented, and how well it works.
+
+A good start point for testing this is to enable the map view, and enable debug mode, in the sample project. That will display both the most recent GPS location, and our location estimate using GPS + AR.
