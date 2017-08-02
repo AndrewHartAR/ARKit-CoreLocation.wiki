@@ -18,8 +18,16 @@ When we place a LocationNode using `addLocationNodeForCurrentPosition`, we’re 
 ARKit gets confused on your position and device rotation after a distance. This is likely because it’s looking for things to recognise which it has seen earlier on, and as you move through the world it thinks it recognises something, and re-orients and shifts your position to suit what it now thinks is the truth. This is an extension of the behaviour you see when you put a hand in front of the camera, and watch objects jump around the place.
 
 This often results in the user’s position moving in the wrong direction. There may be techniques we can use to fix or alleviate this. For example:
-- Comparing the user’s current determined location to a newly-received GPS location. If they’re outside of its range, then we can re-orient their euler angles by the degree of inaccuracy from the previous location reading, to be correct. This potential solution may also work to improve True North detection as a user moves through the scene.
-- When the ARCamera’s TrackingState becomes limited, the location may change inaccurately. Upon this happening, we should discard all location estimates, and confirm the location of LocationNodes within 100m. This should alleviate the situation and allow us to start from scratch once accuracy returns. I haven’t tested this - the thinking here may need some work.
+
+### Fixing Heading with Recent Location Data
+We receive a location data point. We move north by 10m through the scene. We receive another location data point. We have our determined location using GPS + AR, and we have this new location data point. The problem is we're now outside of the new location data point's range, which means our determined location must be incorrect, and is likely happening because our scene's idea of north is incorrect. So we have 2 lines of travel:
+1. between the 2 data points
+2. between the first data point and our determined location.
+
+We can look at the angle between those 2 lines and correct the scene's orientation to put us in the middle of the second data point. This will give us a more accurate orientation. Using this technique over time, as the user moves further through the scene, their True North will become, and remain, more accurate than it would by using just the device's idea of True North.
+
+### Changing state with ARCamera TrackingState
+When the ARCamera’s TrackingState becomes limited, the location may change inaccurately. Upon this happening, we should discard all location estimates, and confirm the location of LocationNodes within 100m. This should alleviate the situation and allow us to start from scratch once accuracy returns. I haven’t tested this - the thinking here may need some work.
 
 ## Improvements
 There are various algorithm improvements we can make to determine a more accurate location, which aren’t currently implemented.
