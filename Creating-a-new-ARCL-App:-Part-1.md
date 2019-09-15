@@ -37,3 +37,5 @@ In this section, learn (in tutorial style) how to create a new ARKit-CoreLocatio
 ![8-pod-install](https://user-images.githubusercontent.com/2284832/64928461-e3b7f300-d7d5-11e9-8bc2-b41874cf598f.png)
 
 `NOTE: At this point, you may deviate from this tutorial if you're ready to start building your own ARCL project and don't wish to build the example project that this tutorial is demonstrating.`
+
+[Next: Creating a new ARCL App: Part 2](https://github.com/ProjectDent/ARKit-CoreLocation/wiki/Creating-a-new-ARCL-App:-Part-2)
