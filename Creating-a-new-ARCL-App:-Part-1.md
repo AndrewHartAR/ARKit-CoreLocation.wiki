@@ -25,16 +25,17 @@ In this section, learn (in tutorial style) how to create a new ARKit-CoreLocatio
 ![6-tooling](https://user-images.githubusercontent.com/2284832/64928463-e3b7f300-d7d5-11e9-90fc-9ed9a2164fff.png)
 
 7. Podfile: We edit the Podfile that was generated
+
+![7-tooling](https://user-images.githubusercontent.com/2284832/64928462-e3b7f300-d7d5-11e9-9f18-d94f054dfc17.png)
 - Platform minimum = iOS 11
 - We add the ARCL pod (you can use git protocol or https protocol)
 
-![7-tooling](https://user-images.githubusercontent.com/2284832/64928462-e3b7f300-d7d5-11e9-9f18-d94f054dfc17.png)
-
 8. Tooling: `pod install`
-- Close your Xcode project
-- Open the `xcworskapce` file now.
 
 ![8-pod-install](https://user-images.githubusercontent.com/2284832/64928461-e3b7f300-d7d5-11e9-8bc2-b41874cf598f.png)
+
+- Close your Xcode project
+- Open the `xcworskapce` file now.
 
 `NOTE: At this point, you may deviate from this tutorial if you're ready to start building your own ARCL project and don't wish to build the example project that this tutorial is demonstrating.`
 
