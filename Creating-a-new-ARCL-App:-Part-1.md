@@ -28,7 +28,7 @@ In this section, learn (in tutorial style) how to create a new ARKit-CoreLocatio
 
 ![7-tooling](https://user-images.githubusercontent.com/2284832/64928462-e3b7f300-d7d5-11e9-9f18-d94f054dfc17.png)
 - Platform minimum = iOS 11
-- We add the ARCL pod (you can use git protocol or https protocol)
+- We add the ARCL pod
 
 8. Tooling: `pod install`
 
