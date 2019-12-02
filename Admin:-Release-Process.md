@@ -1,6 +1,6 @@
 * Tag release: `git tag 1.3.0`
 * Push tag up: `git push upstream 1.3.0`
-* Sign in to cocoa pods: `pod trunk register intere@gmail.com`
+* Sign in to cocoa pods: `pod trunk register user@domain.com`
 * Push the pod to cocoa pods: `pod trunk push ARCL.podspec`
 * Merge develop -> master
 	* `git fetch origin`
